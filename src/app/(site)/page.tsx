@@ -1,9 +1,10 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import TrackedLink from "@/components/shared/TrackedLink";
-import Image from "next/image";
-import { author } from "@/content/author";
 import { offers } from "@/content/offers";
 import { projectFilms } from "@/content/media";
+import StudioHero from "@/components/site/StudioHero";
+import Magnetic from "@/components/site/Magnetic";
 import PhoneScene from "@/components/site/PhoneScene";
 import ProjectViewer from "@/components/site/ProjectViewer";
 import ProjectFilm from "@/components/site/ProjectFilm";
@@ -11,95 +12,85 @@ import AuthorProof from "@/components/site/AuthorProof";
 import PracticeObject from "@/components/site/PracticeObject";
 import Icon from "@/components/site/Icon";
 import styles from "@/components/site/Growth.module.css";
+import studio from "@/components/site/Studio.module.css";
 export const metadata = { alternates: { canonical: "/" } };
+
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+
+const process = [
+  [
+    "Разбор задачи",
+    "Обсуждаем, кто будет пользоваться сайтом или сервисом, как сейчас устроена работа и что будет считаться результатом.",
+  ],
+  [
+    "Структура и прототип",
+    "Показываю структуру и ключевые экраны до разработки — решения принимаем на макете, а не переделываем в коде.",
+  ],
+  [
+    "Разработка",
+    "Собираю продукт, показываю промежуточные версии и проверяю на реальных сценариях, а не на пустых формах.",
+  ],
+  [
+    "Запуск и передача",
+    "Публикую, передаю доступы и объясняю команде, как с этим работать. Обучение — моя вторая профессия.",
+  ],
+];
+
 export default function Home() {
   return (
     <>
-      <section className={styles.hero} id="about">
-        <div className={`wrap ${styles.heroGrid}`}>
-          <div className={styles.heroCopy}>
-            <p className="eyebrow">
-              Сергей Федоренко · разработчик и преподаватель
-            </p>
-            <h1>
-              Создаю цифровые
-              <br />
-              инструменты.
-              <br />
-              <em>
-                Обучаю
-                <br className={styles.mobileBreak} /> применять ИИ.
-              </em>
-            </h1>
-            <p>{author.intro}</p>
-            <div className="actions">
-              <Link className="button" href="/training">
-                Обсудить обучение
-                <Icon />
-              </Link>
-              <Link className="text-link" href="/cases">
-                Посмотреть проекты
-                <Icon />
-              </Link>
-            </div>
-            <Link href="/speaking" className={styles.heroFootnote}>
-              Пригласить выступить
-              <Icon size={18} />
-            </Link>
-          </div>
-          <figure className={styles.portrait}>
-            <Image
-              src={author.portrait}
-              alt="Сергей Федоренко"
-              width={1000}
-              height={1250}
-              sizes="(max-width: 700px) 90vw, 40vw"
-              priority
-            />
-            <figcaption>
-              <span>
-                От идеи —<br />к работающему решению.
-              </span>
-              <Icon size={34} />
-            </figcaption>
-          </figure>
+      <StudioHero />
+
+      <section className={`wrap ${studio.services}`} aria-labelledby="svc">
+        <div className={studio.head}>
+          <span className={studio.index}>01</span>
+          <h2 id="svc" data-reveal="mask">
+            Чем могу
+            <br />
+            <em>быть полезен.</em>
+          </h2>
         </div>
+        <ul className={studio.serviceList}>
+          {offers.map((o, i) => (
+            <li key={o.id} data-reveal style={delay(i * 90)}>
+              <TrackedLink
+                href={o.href}
+                className={studio.service}
+                event="service_select"
+                topic={o.id}
+                placement="home"
+              >
+                <span className={studio.serviceNum}>0{i + 1}</span>
+                <h3>{o.title}</h3>
+                <span className={studio.serviceText}>
+                  <small>{o.note}</small>
+                  {o.text}
+                </span>
+                <span className={studio.serviceArrow} aria-hidden="true">
+                  <Icon />
+                </span>
+              </TrackedLink>
+            </li>
+          ))}
+        </ul>
       </section>
-      <section
-        className={`wrap ${styles.offers}`}
-        aria-label="Направления работы"
-      >
-        {offers.map((o) => (
-          <TrackedLink
-            href={o.href}
-            key={o.id}
-            className={styles.offer}
-            event="service_select"
-            topic={o.id}
-            placement="home"
-          >
-            <p className="eyebrow">{o.note}</p>
-            <h2>{o.title}</h2>
-            <p>{o.text}</p>
-            <span>
-              {o.action}
-              <Icon />
-            </span>
-          </TrackedLink>
-        ))}
-      </section>
-      <section className={styles.projects}>
+
+      <section className={styles.projects} id="work">
         <div className="wrap">
-          <div className={styles.rule}>
-            <p className="eyebrow">От задачи к решению</p>
-            <span />
+          <div className={studio.head}>
+            <span className={studio.index}>02</span>
+            <h2 data-reveal="mask">
+              Работы, которые
+              <br />
+              <em>можно открыть.</em>
+            </h2>
             <Link href="/cases">
               Все проекты
               <Icon />
             </Link>
           </div>
           <div className={styles.featureProject}>
-            <div>
+            <div data-reveal>
               <p className="eyebrow">Образование · управление центром</p>
               <h2>
                 Из заявки —<br />
@@ -129,21 +120,19 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-            <ProjectFilm id="edcrm" placement="home" />
+            <div data-reveal="scale" style={delay(120)}>
+              <ProjectFilm id="edcrm" placement="home" />
+            </div>
           </div>
         </div>
       </section>
-      <AuthorProof />
+
       <section className={`wrap ${styles.moreProjects}`}>
-        <div className={styles.rule}>
-          <p className="eyebrow">Другие рабочие сценарии</p>
-          <span />
-        </div>
         <div className={styles.projectPair}>
           {projectFilms
             .filter((p) => ["rehab", "english-lab"].includes(p.id))
-            .map((p) => (
-              <article key={p.id}>
+            .map((p, i) => (
+              <article key={p.id} data-reveal style={delay(i * 140)}>
                 <ProjectFilm id={p.id} placement="home" />
                 <p className="eyebrow">
                   {p.id === "rehab"
@@ -167,12 +156,13 @@ export default function Home() {
             ))}
         </div>
       </section>
+
       <section className={styles.restaurant}>
         <div className={`wrap ${styles.restaurantGrid}`}>
           <div className="hero-device">
             <PhoneScene interactive />
           </div>
-          <div>
+          <div data-reveal>
             <p className="eyebrow">Гостевой сервис · интерактивное меню</p>
             <h2>
               Продукт, который
@@ -201,18 +191,75 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <section className={studio.process} aria-labelledby="proc">
+        <div className="wrap">
+          <div className={studio.head}>
+            <span className={studio.index}>03</span>
+            <h2 id="proc" data-reveal="mask">
+              Как проходит
+              <br />
+              <em>работа.</em>
+            </h2>
+            <Link href="/solutions">
+              Подробнее для бизнеса
+              <Icon />
+            </Link>
+          </div>
+          <ol className={studio.steps}>
+            {process.map(([title, text], i) => (
+              <li key={title} data-reveal style={delay(i * 140)}>
+                <b>Шаг 0{i + 1}</b>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className={studio.processNote} data-reveal>
+            <p>
+              Разработчик, который умеет объяснять: после запуска команда{" "}
+              <em>понимает, как пользоваться</em> тем, что получила.
+            </p>
+            <Link className="text-link" href="/contact?type=development">
+              Обсудить задачу
+              <Icon />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <AuthorProof index="04" />
       <PracticeObject />
-      <section className={`wrap ${styles.closing}`}>
-        <p className="eyebrow">Разработка · обучение · выступления</p>
-        <Link href="/contact">
-          Что хотите изменить
-          <br />в своей работе?
-          <Icon size={56} />
-        </Link>
-        <p>
-          Расскажите о процессе, команде или мероприятии. Начнём с одного
-          понятного шага.
-        </p>
+
+      <section className={studio.closing} aria-labelledby="cta">
+        <div className={`wrap ${studio.closingGrid}`}>
+          <div>
+            <p className="eyebrow">Разработка · обучение · выступления</p>
+            <h2 id="cta" data-reveal="mask">
+              Расскажите о задаче —
+              <br />
+              <em>предложу решение.</em>
+            </h2>
+            <p data-reveal style={delay(120)}>
+              Опишите процесс, команду или идею сайта. Отвечу лично и предложу
+              первый понятный шаг — без обязательств.
+            </p>
+            <div className={studio.closingLinks} data-reveal style={delay(200)}>
+              <Link href="/contact?type=development">Нужен сайт</Link>
+              <Link href="/contact?type=development">Нужна CRM</Link>
+              <Link href="/contact?type=training">Обучить команду</Link>
+              <Link href="/contact?type=speaking">Выступление</Link>
+            </div>
+          </div>
+          <Magnetic strength={0.35}>
+            <Link className={studio.orb} href="/contact">
+              Обсудить
+              <br />
+              проект
+              <Icon size={28} />
+            </Link>
+          </Magnetic>
+        </div>
       </section>
     </>
   );

@@ -10,7 +10,7 @@ export default function PracticeObject() {
   return (
     <section className={styles.practice}>
       <div className={`wrap ${styles.practiceGrid}`}>
-        <div>
+        <div data-reveal>
           <p className="eyebrow">Начните с одной задачи</p>
           <h2>
             Попробуем
@@ -52,7 +52,10 @@ export default function PracticeObject() {
             </div>
           </details>
         </div>
-        <div className={`${styles.folder} ${open ? styles.folderOpen : ""}`}>
+        <div
+          className={`${styles.folder} ${open ? styles.folderOpen : ""}`}
+          data-reveal="scale"
+        >
           <Image
             src="/images/practice-folder-v2.png"
             width={1280}

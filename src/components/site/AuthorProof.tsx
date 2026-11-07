@@ -5,13 +5,16 @@ import Icon from "./Icon";
 import styles from "./Growth.module.css";
 export default function AuthorProof({
   compact = false,
+  index,
 }: {
   compact?: boolean;
+  index?: string;
 }) {
   return (
     <section className={styles.proof}>
       <div className="wrap">
         <div className={styles.rule}>
+          {index && <b className={styles.ruleIndex}>{index}</b>}
           <p className="eyebrow">
             {compact ? "Кто проводит занятие" : "Объясняю на рабочих примерах"}
           </p>
@@ -24,7 +27,7 @@ export default function AuthorProof({
         <div
           className={`${styles.proofGrid} ${compact ? styles.authorBio : ""}`}
         >
-          <div className={styles.stagePhoto}>
+          <div className={styles.stagePhoto} data-reveal="scale">
             <Image
               src={compact ? author.portrait : author.speaking.image}
               alt={
@@ -42,7 +45,11 @@ export default function AuthorProof({
                 : `${author.speaking.date} · ${author.speaking.place}`}
             </span>
           </div>
-          <div className={styles.proofText}>
+          <div
+            className={styles.proofText}
+            data-reveal
+            style={{ "--d": "120ms" } as React.CSSProperties}
+          >
             <p className="eyebrow">
               {compact ? author.role : "Практика ИИ · мастер-класс"}
             </p>

@@ -134,6 +134,13 @@
   align-items: center;
   margin-bottom: 40px;
 }
+.ruleIndex {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 420;
+  font-size: 15px;
+  color: var(--cherry);
+}
 .rule > p {
   margin: 0;
   font-size: 11px;
@@ -720,16 +727,6 @@
   }
   .portrait {
     animation: enter 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  @supports (animation-timeline: view()) {
-    .offer,
-    .featureProject,
-    .proofGrid,
-    .projectPair article {
-      animation: enter linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
   }
 }
 @media (max-width: 1050px) {
