@@ -6,6 +6,7 @@ import "@/styles/visual-refinement.css";
 import "@/styles/contact.css";
 import "@/styles/miniapp.css";
 import "@/styles/motion.css";
+import "@/styles/reveal.css";
 import { SITE_URL } from "@/lib/config";
 
 export const metadata: Metadata = {

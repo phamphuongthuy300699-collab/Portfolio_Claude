@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Header from "@/components/site/Header";
 import NavigationMotion from "@/components/shared/NavigationMotion";
+import MotionRoot from "@/components/site/MotionRoot";
 export default function SiteLayout({
   children,
 }: {
@@ -11,8 +12,10 @@ export default function SiteLayout({
       <a className="skip-link" href="#main">
         Перейти к содержанию
       </a>
+      <div className="scroll-progress" aria-hidden="true" />
       <Header />
       <NavigationMotion />
+      <MotionRoot />
       <main id="main" className="site-main" aria-label="Содержание страницы Сергея Федоренко">
         {children}
       </main>
