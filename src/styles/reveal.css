@@ -1,6 +1,41 @@
-/* Scroll reveal for [data-reveal] elements and the scroll progress bar. */
+/* Scroll reveal for [data-reveal] elements, the scroll progress bar and the
+   shared homepage heading language. One easing for the whole site. */
 :root {
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: var(--motion-out);
+}
+
+/* Second line of a section heading: editorial italic accent.
+   Dark sections set --h-accent to rose. */
+.h-accent {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 420;
+  letter-spacing: -0.045em;
+  color: var(--h-accent, #8d2034);
+}
+
+/* Which step of the method a block demonstrates. */
+.method-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  padding: 6px 12px 6px 6px;
+  border: 1px solid var(--method-line, #b4b8ad);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.method-tag b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--h-accent, #8d2034);
+  color: var(--method-on, #fff);
+  font-size: 11px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -51,4 +86,14 @@
   to {
     transform: scaleX(1);
   }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

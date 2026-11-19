@@ -4,7 +4,14 @@ export const metadata = {
   title: "Контакт",
   alternates: { canonical: "/contact" },
 };
-export default function Page() {
+const first = (v: string | string[] | undefined) =>
+  (Array.isArray(v) ? v[0] : v) ?? null;
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const q = await searchParams;
   return (
     <>
       <Intro label="Личная связь" title="С какой задачей вы пришли?">
@@ -13,7 +20,7 @@ export default function Page() {
           желаемого результата.
         </p>
       </Intro>
-      <Contact />
+      <Contact type={first(q.type)} project={first(q.project)} />
     </>
   );
 }

@@ -16,6 +16,9 @@ export function safeTopic(value: string | null): ContactTopic {
     ? (value as ContactTopic)
     : "development";
 }
+export function safeProject(value: string | null | undefined) {
+  return value && Object.hasOwn(projects, value) ? value : null;
+}
 export function contactDraft(topic: string, project?: string | null) {
   const texts = {
     training:

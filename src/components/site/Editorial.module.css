@@ -336,9 +336,60 @@
   width: 100%;
 }
 .proof {
-  background: #8d2034;
+  --h-accent: #e9a5b2;
+  background: #202222;
   color: #f4f5ee;
-  padding: 78px 0;
+  padding: 88px 0;
+}
+.proofFacts {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0 30px;
+  padding: 20px 0;
+  border-block: 1px solid #ffffff26;
+}
+.proofFacts > div {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 12px;
+}
+.proofFacts dt {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  color: #e9a5b2;
+  font-size: 14px;
+}
+.proofFacts dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #d9dbd3;
+}
+.event .proofFacts {
+  border-color: #ffffff40;
+}
+.event .proofFacts dt {
+  color: #f4f5ee;
+}
+.event .proofFacts dd {
+  color: #f3d9df;
+}
+.proofActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+.proofLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 14px;
+  border-bottom: 1px solid #ffffff40;
+}
+.proofLink:hover {
+  border-color: #e9a5b2;
 }
 .proofGrid {
   display: grid;
@@ -385,7 +436,7 @@
 .proofCopy > p:not(.smallLabel) {
   font-size: 16px;
   line-height: 1.7;
-  color: #f3d9df;
+  color: #c4c7bf;
 }
 .proofCopy .proofDate {
   margin: 24px 0;

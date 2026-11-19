@@ -372,7 +372,8 @@
   position: relative;
   border-top: 5px solid #242525;
 }
-.sheetContents {
+/* Animate only when the visitor switches examples, never on first paint. */
+.sheetContents[data-changed] {
   animation: sheetEnter var(--motion-scene) var(--motion-out) both;
 }
 .answerSheet h3 {
@@ -1181,4 +1182,26 @@
   .foldedNote small span {
     transition: none;
   }
+}
+
+.lessonMore {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 28px;
+  margin: 36px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid #b4b8ad;
+  font-size: 15px;
+  color: #555d56;
+}
+.lessonMore a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: #8d2034;
+  font-weight: 600;
+  border-bottom: 1px solid currentColor;
 }

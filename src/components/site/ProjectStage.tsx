@@ -4,6 +4,7 @@ import Link from "next/link";
 import ProjectFilm from "./ProjectFilm";
 import ProjectViewer from "./ProjectViewer";
 import Icon from "./Icon";
+import MethodTag from "./MethodTag";
 import styles from "./Editorial.module.css";
 const projects = [
   {
@@ -37,8 +38,11 @@ export default function ProjectStage() {
   return (
     <section className={styles.projects} aria-label="Рабочие проекты">
       <div className="wrap">
+        <MethodTag step={2} />
         <div className={styles.sectionTop}>
-          <h2>Внутри моих проектов.</h2>
+          <h2 data-reveal="mask">
+            Внутри <em className="h-accent">моих проектов.</em>
+          </h2>
           <Link href="/cases">
             Все проекты
             <Icon />

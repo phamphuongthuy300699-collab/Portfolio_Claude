@@ -39,19 +39,35 @@ export default function Speaking() {
         <div className={`wrap ${styles.eventGrid}`}>
           <div>
             <p className={styles.smallLabel}>
-              Из опыта · {author.speaking.date} · {author.speaking.place}
+              Подтверждённый пример · {author.speaking.format}
             </p>
             <h2>{author.speaking.title}</h2>
+            <p>{author.speaking.event}.</p>
+            <dl className={styles.proofFacts}>
+              <div>
+                <dt>Когда</dt>
+                <dd>
+                  {author.speaking.date}, {author.speaking.time} ·{" "}
+                  {author.speaking.duration}
+                </dd>
+              </div>
+              <div>
+                <dt>Где</dt>
+                <dd>
+                  {author.speaking.venue}, {author.speaking.place}
+                </dd>
+              </div>
+              <div>
+                <dt>Для кого</dt>
+                <dd>{author.speaking.audience}</dd>
+              </div>
+            </dl>
             <p>
-              Мастер-класс в Липецке. Разговор о том, как перейти от ответов ИИ
-              к действиям с помощью инструментов и агентов.
-            </p>
-            <p>
-              Формат вашего выступления обсудим отдельно: от вводного знакомства
-              до практического занятия.
+              Формат вашего выступления обсудим отдельно: от доклада с
+              демонстрацией до практического мастер-класса.
             </p>
             <Link className={styles.whiteAction} href="/contact?type=speaking">
-              Обсудить ваше мероприятие
+              Пригласить на мероприятие
               <Icon />
             </Link>
           </div>

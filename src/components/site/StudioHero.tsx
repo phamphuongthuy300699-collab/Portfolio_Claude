@@ -1,38 +1,36 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { author } from "@/content/author";
 import Icon from "./Icon";
 import Magnetic from "./Magnetic";
 import styles from "./Studio.module.css";
 
-const words = ["работают.", "продают.", "запоминаются.", "экономят часы."];
-
 const cards = [
   {
-    id: "edcrm",
+    href: "/cases/edcrm",
     src: "/media/projects/edcrm-result.webp",
     label: "CRM для учебного центра",
     w: 1400,
     h: 788,
   },
   {
-    id: "english-lab",
-    src: "/media/projects/english-lab-result.webp",
-    label: "Платформа уроков",
-    w: 1400,
-    h: 788,
+    href: "/speaking",
+    src: author.speaking.image,
+    label: "Мастер-класс · 15.09.2026",
+    w: 1600,
+    h: 1067,
   },
   {
-    id: "rehab",
+    href: "/cases/rehab",
     src: "/media/projects/rehab-summary.webp",
-    label: "Размещение гостей",
+    label: "Размещение и процедуры",
     w: 1400,
     h: 788,
   },
   {
-    id: "gastro",
+    href: "/cases/gastro",
     src: "/media/projects/gastro.webp",
     label: "Меню ресторана",
     w: 432,
@@ -40,30 +38,26 @@ const cards = [
   },
 ];
 
+const method = [
+  "Разобраться в задаче",
+  "Показать рабочий пример",
+  "Дать попробовать",
+  "Объяснить, как проверить",
+];
+
 const services = [
-  "Сайты-визитки",
-  "Лендинги",
-  "Корпоративные сайты",
   "CRM-системы",
+  "Веб-сервисы",
+  "Сайты под процесс",
   "Telegram Mini Apps",
-  "Интерактивные меню",
-  "Платформы для обучения",
   "Автоматизация процессов",
-  "Обучение команд ИИ",
+  "Мастер-классы по ИИ",
+  "Обучение команд",
+  "Выступления с демонстрацией",
 ];
 
 export default function StudioHero() {
   const root = useRef<HTMLElement>(null);
-  const [word, setWord] = useState(0);
-
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(
-      () => setWord((w) => (w + 1) % words.length),
-      2600,
-    );
-    return () => window.clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     const el = root.current;
@@ -120,68 +114,58 @@ export default function StudioHero() {
         <div className={styles.copy}>
           <p className={`eyebrow ${styles.kicker}`}>
             <span className={styles.dot} aria-hidden="true" />
-            Сергей Федоренко · разработчик и преподаватель ИИ
+            Сергей Федоренко · Липецк · очно и онлайн
           </p>
           <h1 className={styles.title}>
-            <span className={styles.srOnly}>
-              Делаю сайты и сервисы, которые работают на ваш бизнес.
-            </span>
-            <span aria-hidden="true" className={styles.line}>
-              <span style={{ animationDelay: "80ms" }}>Делаю сайты</span>
-            </span>
-            <span aria-hidden="true" className={styles.line}>
-              <span style={{ animationDelay: "180ms" }}>
-                и сервисы, которые
-              </span>
-            </span>
-            <span aria-hidden="true" className={styles.line}>
-              <span style={{ animationDelay: "280ms" }}>
-                <em key={word} className={styles.word}>
-                  {words[word]}
-                </em>
-              </span>
-            </span>
+            Разрабатываю сервисы для бизнеса и обучаю команды{" "}
+            <em className={styles.word}>применять ИИ.</em>
           </h1>
           <p className={styles.lead}>
-            Проектирую и разрабатываю сайты, CRM и веб-приложения под ваш
-            процесс — от первой встречи до запуска. А потом объясняю команде,
-            как этим пользоваться, — это моя вторая профессия.
+            CRM, веб-сервисы и автоматизация рабочих процессов. Практические
+            занятия и выступления по ИИ.
           </p>
           <div className={styles.ctaRow}>
             <Magnetic>
-              <Link className={styles.cta} href="/contact?type=development">
-                Обсудить проект
+              <Link className={styles.cta} href="/cases">
+                Посмотреть проекты
                 <span className={styles.ctaIcon}>
                   <Icon size={20} />
                 </span>
               </Link>
             </Magnetic>
-            <Link className={styles.ghost} href="#live-menu">
-              Попробовать вживую
-              <Icon name="down" size={18} />
+            <Link className={styles.ctaSecondary} href="/training">
+              Подобрать обучение
+              <Icon size={18} />
+            </Link>
+            <Link className={styles.ghost} href="/speaking">
+              Пригласить на выступление
+              <Icon size={18} />
             </Link>
           </div>
-          <div className={styles.author}>
+          <div className={styles.method}>
             <Image
               src={author.portrait}
               alt=""
               width={96}
               height={96}
               sizes="48px"
-              priority
             />
-            <p>
-              <strong>Работаете напрямую с автором.</strong>
-              <span>Без менеджеров-посредников · Липецк, очно и онлайн</span>
-            </p>
+            <div>
+              <p>Один метод — в разработке и в обучении</p>
+              <ol>
+                {method.map((m) => (
+                  <li key={m}>{m}</li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
-        <div className={styles.stage} aria-label="Проекты в портфолио">
+        <div className={styles.stage}>
           <div className={styles.stack}>
             {cards.map((c, i) => (
               <Link
-                key={c.id}
-                href={`/cases/${c.id}`}
+                key={c.href}
+                href={c.href}
                 className={`${styles.card} ${styles[`card${i}`]}`}
                 style={{ animationDelay: `${420 + i * 120}ms` }}
               >
@@ -191,7 +175,8 @@ export default function StudioHero() {
                   width={c.w}
                   height={c.h}
                   sizes="(max-width: 700px) 70vw, 32vw"
-                  priority={i < 2}
+                  preload={i === 0}
+                  loading={i < 2 ? "eager" : undefined}
                 />
                 <span className={styles.cardLabel}>
                   {c.label}
@@ -201,7 +186,7 @@ export default function StudioHero() {
             ))}
           </div>
           <p className={styles.stageNote}>
-            <b>4</b> продукта — каждый можно открыть прямо на сайте
+            Настоящие интерфейсы проектов и кадр с мастер-класса
           </p>
         </div>
       </div>

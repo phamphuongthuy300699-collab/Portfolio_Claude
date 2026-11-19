@@ -1,24 +1,32 @@
 "use client";
 import { useState } from "react";
 import { lessonExamples } from "@/content/experiences";
+import Link from "next/link";
 import Icon from "./Icon";
+import MethodTag from "./MethodTag";
 import styles from "./Experiences.module.css";
 
-export default function LessonLab() {
+export default function LessonLab({ home = false }: { home?: boolean }) {
   const [example, setExample] = useState(0),
-    [answer, setAnswer] = useState<number | null>(null);
+    [answer, setAnswer] = useState<number | null>(null),
+    [changed, setChanged] = useState(false);
   const item = lessonExamples[example],
     correct = answer === item.wrong;
   return (
-    <section className={styles.lesson} aria-labelledby="lesson-heading">
+    <section
+      className={styles.lesson}
+      id="check"
+      aria-labelledby="lesson-heading"
+    >
       <div className="wrap">
+        {home && <MethodTag step={4} />}
         <div className={styles.sectionHead}>
           <div>
             <p className={styles.eyebrow}>Попробуйте прямо здесь</p>
-            <h2 id="lesson-heading">
+            <h2 id="lesson-heading" data-reveal="mask">
               Звучит убедительно.
               <br />
-              <span>А это правда?</span>
+              <em className="h-accent">А это правда?</em>
             </h2>
           </div>
           <p>
@@ -42,7 +50,11 @@ export default function LessonLab() {
             <span className={styles.paperStamp}>Учебный пример</span>
           </aside>
           <div className={styles.answerSheet}>
-            <div key={example} className={styles.sheetContents}>
+            <div
+              key={example}
+              className={styles.sheetContents}
+              data-changed={changed || undefined}
+            >
               <p className={styles.eyebrow}>
                 Проверка ответа · {example + 1} из {lessonExamples.length}
               </p>
@@ -75,8 +87,8 @@ export default function LessonLab() {
               >
                 {answer === null ? (
                   <p>
-                  Сопоставьте каждую фразу с исходными данными. Нажмите на ту, в
-                    которой автор додумал факты.
+                    Сопоставьте каждую фразу с исходными данными. Нажмите на ту,
+                    в которой автор додумал факты.
                   </p>
                 ) : correct ? (
                   <>
@@ -99,6 +111,7 @@ export default function LessonLab() {
               className={styles.nextExample}
               onClick={() => {
                 setExample((example + 1) % lessonExamples.length);
+                setChanged(true);
                 setAnswer(null);
               }}
             >
@@ -107,6 +120,15 @@ export default function LessonLab() {
             </button>
           </div>
         </div>
+        {home && (
+          <p className={styles.lessonMore}>
+            Так устроены занятия: задача, черновик, сверка с исходником.
+            <Link href="/training#programs">
+              Подобрать обучение для команды
+              <Icon size={18} />
+            </Link>
+          </p>
+        )}
       </div>
     </section>
   );

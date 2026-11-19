@@ -5,8 +5,14 @@ import TrackedLink from "@/components/shared/TrackedLink";
 import { offers } from "@/content/offers";
 import WorkroomScene from "./WorkroomScene";
 import Icon from "./Icon";
+import MethodTag from "./MethodTag";
 import styles from "./Workroom.module.css";
 const names = ["Разработка", "Обучение", "Выступления"];
+const routeText = [
+  "CRM, веб-сервис или Telegram Mini App под ваш процесс. Начинаем с разбора задачи и плана пилота.",
+  "Очный мастер-класс в Липецке или занятие онлайн. Практика на согласованных задачах команды.",
+  "Доклад с демонстрацией или мастер-класс с практикой — под аудиторию вашего мероприятия.",
+];
 const details = [
   {
     lead: "Чтобы процесс работал.",
@@ -43,8 +49,7 @@ export default function Workroom() {
     );
     return () => animation?.cancel();
   }, [active]);
-  const offer = offers[active],
-    detail = details[active];
+  const detail = details[active];
   return (
     <section className={styles.room} aria-label="Рабочая мастерская">
       <div className="wrap">
@@ -54,10 +59,11 @@ export default function Workroom() {
         </div>
         <div className={styles.layout}>
           <div className={styles.copy}>
-            <h2>
+            <MethodTag step={1} />
+            <h2 data-reveal="mask">
               Три направления.
               <br />
-              <em>Один подход.</em>
+              <em className="h-accent">Один подход.</em>
             </h2>
             <div
               className={styles.detail}
@@ -74,16 +80,6 @@ export default function Workroom() {
                   </span>
                 ))}
               </div>
-              <TrackedLink
-                href={offer.href}
-                className={styles.action}
-                event="service_select"
-                topic={offer.id}
-                placement="home"
-              >
-                {offer.action}
-                <Icon />
-              </TrackedLink>
             </div>
           </div>
           <div className={styles.objects}>
@@ -119,10 +115,30 @@ export default function Workroom() {
               ))}
             </div>
             <p className={styles.hint}>
-              Выберите предмет. Ещё одно нажатие — открыть раздел.
+              Выберите предмет на столе, чтобы прочитать подробнее.
             </p>
           </div>
         </div>
+        <ul className={styles.routes} aria-label="Перейти к направлению">
+          {offers.map((o, i) => (
+            <li key={o.id} data-active={i === active || undefined}>
+              <TrackedLink
+                href={o.href}
+                event="service_select"
+                topic={o.id}
+                placement="home"
+              >
+                <small>{names[i]}</small>
+                <strong>{o.title}</strong>
+                <span>{routeText[i]}</span>
+                <em>
+                  {o.action}
+                  <Icon size={18} />
+                </em>
+              </TrackedLink>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import PhoneScene from "./PhoneScene";
 import Icon from "./Icon";
+import MethodTag from "./MethodTag";
 import styles from "./Editorial.module.css";
 export default function LiveProduct() {
   return (
@@ -11,14 +12,15 @@ export default function LiveProduct() {
     >
       <div className={`wrap ${styles.liveGrid}`}>
         <div className={styles.liveCopy}>
+          <MethodTag step={3} />
           <span className={styles.liveBadge}>
             <span />
             Работающее приложение
           </span>
-          <h2>
+          <h2 data-reveal="mask">
             Сайт можно <br />
             не только <br />
-            рассматривать.
+            <em className="h-accent">рассматривать.</em>
           </h2>
           <p>
             Откройте блюдо, полистайте меню, добавьте что-нибудь в свой выбор.

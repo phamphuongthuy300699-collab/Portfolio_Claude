@@ -3,19 +3,37 @@ import { useEffect, useRef, useState } from "react";
 import {
   contactTopics,
   contactDraft,
+  safeProject,
   safeTopic,
   telegramDraftUrl,
   type ContactTopic,
 } from "@/lib/contact-draft";
 import { track } from "@/lib/analytics";
 import Icon from "@/components/site/Icon";
-export default function Contact() {
-  const [topic, setTopic] = useState<ContactTopic>("development");
-  const [draft, setDraft] = useState(() => contactDraft("development"));
+/**
+ * Pass `type` and `project` from the page's searchParams so the first server
+ * render already shows the right topic. Without them the component reads the
+ * URL after hydration (static pages such as the Mini App shell).
+ */
+export default function Contact({
+  type,
+  project: projectParam,
+}: {
+  type?: string | null;
+  project?: string | null;
+} = {}) {
+  const fromServer = type !== undefined || projectParam !== undefined;
+  const initialTopic = safeTopic(type ?? null);
+  const initialProject = safeProject(projectParam);
+  const [topic, setTopic] = useState<ContactTopic>(initialTopic);
+  const [draft, setDraft] = useState(() =>
+    contactDraft(initialTopic, initialProject),
+  );
   const [copied, setCopied] = useState("");
-  const project = useRef<string | null>(null);
+  const project = useRef<string | null>(initialProject);
   const field = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
+    if (fromServer) return;
     const p = new URLSearchParams(location.search);
     project.current = p.get("project");
     const t = safeTopic(p.get("type"));
@@ -23,7 +41,7 @@ export default function Contact() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setTopic(t);
     setDraft(contactDraft(t, project.current));
-  }, []);
+  }, [fromServer]);
   function choose(t: ContactTopic) {
     setTopic(t);
     setDraft(contactDraft(t, project.current));

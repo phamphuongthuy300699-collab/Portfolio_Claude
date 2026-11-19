@@ -1,4 +1,7 @@
 .room {
+  --h-accent: #e9a5b2;
+  --method-line: #454747;
+  --method-on: #202222;
   background: #1c1d1d;
   color: var(--chalk);
   padding: 46px 0 64px;
@@ -27,10 +30,6 @@
   line-height: 1.05;
   letter-spacing: -0.05em;
   font-weight: 650;
-}
-.copy h2 em {
-  font: 430 0.95em/1.15 var(--font-editorial);
-  font-style: normal;
 }
 .detail {
   padding-top: 34px;
@@ -356,5 +355,92 @@
   .fallback,
   .tabs button {
     transition: none;
+  }
+}
+
+/* Always-visible routes: every direction is one ordinary link away. */
+.routes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.routes li {
+  margin: 0;
+}
+.routes a {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border: 1px solid #454747;
+  border-radius: 12px;
+  background: #ffffff06;
+  transition:
+    border-color 0.3s,
+    background 0.3s,
+    transform 0.4s var(--motion-out);
+}
+.routes li[data-active] a {
+  border-color: #c96277;
+  background: #8d203433;
+}
+.routes a:hover {
+  border-color: #c96277;
+  background: #8d203422;
+  transform: translateY(-3px);
+}
+.routes a:focus-visible {
+  outline: 3px solid #e9a5b2;
+  outline-offset: 3px;
+}
+.routes small {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e9a5b2;
+}
+.routes strong {
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+.routes span {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #b8bbb5;
+}
+.routes em {
+  margin-top: auto;
+  padding-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .room > :global(.wrap) {
+    display: flex;
+    flex-direction: column;
+  }
+  .routes {
+    grid-template-columns: 1fr;
+    order: 1;
+    margin: 24px 0 8px;
+  }
+  .layout {
+    order: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .routes a:hover {
+    transform: none;
   }
 }
